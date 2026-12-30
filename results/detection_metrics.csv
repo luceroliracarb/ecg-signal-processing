@@ -1,0 +1,2 @@
+Record,Duration_s,Tolerance_ms,Reference_beats,Detected_peaks,True_positives,False_positives,False_negatives,Sensitivity_percent,PPV_percent,F1_score_percent,MAE_ms,Maximum_error_ms
+100,10.0,100,13,13,13,0,0,100.0,100.0,100.0,0.8547008547008547,2.7777777777777777
