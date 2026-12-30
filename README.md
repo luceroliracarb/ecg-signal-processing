@@ -1,39 +1,39 @@
 # ECG Signal Processing and R-Peak Detection
 
-An educational biomedical engineering portfolio project focused on digital electrocardiogram (ECG) signal processing, R-peak detection, heart rate estimation, and quantitative algorithm performance evaluation using Python.
+An educational biomedical engineering portfolio project focused on digital electrocardiogram (ECG) signal processing, R-peak detection, heart rate estimation, and quantitative algorithm performance evaluation using Python
 
 ## Objectives
 
-* Load and visualize real ECG signals.
-* Analyze ECG frequency components using the FFT.
-* Apply digital filtering for signal preprocessing.
-* Evaluate the effect of filtering on ECG signals.
-* Detect R-peaks and calculate RR intervals.
-* Estimate heart rate.
-* Evaluate detection performance against reference annotations.
-* Assess performance across multiple ECG recordings.
+* Load and visualize real ECG signals
+* Analyze ECG frequency components using the FFT
+* Apply digital filtering for signal preprocessing
+* Evaluate the effect of filtering on ECG signals
+* Detect R-peaks and calculate RR intervals
+* Estimate heart rate
+* Evaluate detection performance against reference annotations
+* Assess performance across multiple ECG recordings
 
 ## Dataset
 
 This project uses the [MIT-BIH Arrhythmia Database](https://physionet.org/content/mitdb/1.0.0/) (version 1.0.0), available through PhysioNet.
 
-* Sampling frequency: 360 Hz.
-* Selected lead: MLII.
-* Development record: 100.
-* Test records: 101, 105, 106, 109, 114, and 200.
-* Seven complete recordings analyzed during multi-record evaluation.
-* Data accessed directly through the WFDB library.
+* Sampling frequency: 360 Hz
+* Selected lead: MLII
+* Development record: 100
+* Test records: 101, 105, 106, 109, 114, and 200
+* Seven complete recordings analyzed during multi-record evaluation
+* Data accessed directly through the WFDB library
 
 ## Methodology
 
-1. ECG acquisition and visualization.
-2. Frequency-domain analysis using the FFT.
-3. Butterworth bandpass filtering.
-4. Power spectral density and QRS amplitude and timing evaluation.
-5. R-peak detection using peak prominence.
-6. RR interval and heart rate estimation.
-7. One-to-one reference annotation matching.
-8. Multi-record performance evaluation.
+1. ECG acquisition and visualization
+2. Frequency-domain analysis using the FFT
+3. Butterworth bandpass filtering
+4. Power spectral density and QRS amplitude and timing evaluation
+5. R-peak detection using peak prominence
+6. RR interval and heart rate estimation
+7. One-to-one reference annotation matching
+8. Multi-record performance evaluation
 
 ### Filter Parameters
 
@@ -55,7 +55,7 @@ This project uses the [MIT-BIH Arrhythmia Database](https://physionet.org/conten
 |Minimum prominence|0.5 mV|
 |Matching tolerance|±100 ms|
 
-The same detection parameters were maintained across the evaluated recordings. The MLII channel was selected automatically for each full recording. A one-to-one temporal matching procedure was used to count true positives, false positives, and false negatives.
+The same detection parameters were maintained across the evaluated recordings. The MLII channel was selected automatically for each full recording. A one-to-one temporal matching procedure was used to count true positives, false positives, and false negatives
 
 ## Results
 
@@ -67,7 +67,7 @@ Additional plots: [ECG zoom](results/02_ecg_zoom.png) and [frequency spectrum](r
 
 ### Signal Filtering
 
-The initial analysis was performed using a 10-second segment of record 100.
+The initial analysis was performed using a 10-second segment of record 100
 
 !\[ECG Filtering](results/04\_ecg\_filtering.png)
 
@@ -100,13 +100,13 @@ Heart rate was estimated as 60 divided by the mean RR interval in seconds.
 
 !\[Reference Annotation Comparison](results/08\_r\_peak\_validation.png)
 
-The initial ECG segment includes a reference annotation labeled A (premature atrial beat) at approximately 5.678 s. The algorithm detected this beat; its classification was obtained from the database and was not predicted by the algorithm.
+The initial ECG segment includes a reference annotation labeled A (premature atrial beat) at approximately 5.678 s. The algorithm detected this beat; its classification was obtained from the database and was not predicted by the algorithm
 
 See the [detection metrics](results/detection_metrics.csv) and [matched peaks](results/r_peak_comparison.csv).
 
 ### Multi-Record Performance Evaluation
 
-The aggregate test-set results exclude record 100, which was used during algorithm development. The reported sensitivity, positive predictive value (PPV), and F1-score are calculated from pooled detection counts across the six test recordings.
+The aggregate test-set results exclude record 100, which was used during algorithm development. The reported sensitivity, positive predictive value (PPV), and F1-score are calculated from pooled detection counts across the six test recordings
 
 |Metric|Result|
 |-|-:|
@@ -128,26 +128,26 @@ Detailed results: [per-record metrics](results/multi_record_metrics.csv) and [te
 
 ### Discussion
 
-The detector achieved high sensitivity on the selected test recordings, but false positives reduced its PPV. Performance varied across recordings, with records 106 and 200 highlighting limitations of fixed detection thresholds and differences in ECG morphology. These results motivate further investigation into adaptive QRS detection.
+The detector achieved high sensitivity on the selected test recordings, but false positives reduced its PPV. Performance varied across recordings, with records 106 and 200 highlighting limitations of fixed detection thresholds and differences in ECG morphology. These results motivate further investigation into adaptive QRS detection
 
 ## Limitations
 
-* The detector uses fixed prominence and distance thresholds and primarily detects positive peaks.
-* Noise and changes in QRS morphology may affect detection.
-* The filter operates offline using forward-backward filtering.
-* Timing error is calculated only for successfully matched peaks.
-* Only a selected subset of the MIT-BIH database was evaluated.
-* The 100 ms matching tolerance is a project evaluation choice.
-* The algorithm detects beats but does not classify arrhythmias.
-* The results do not constitute clinical validation.
+* The detector uses fixed prominence and distance thresholds and primarily detects positive peaks
+* Noise and changes in QRS morphology may affect detection
+* The filter operates offline using forward-backward filtering
+* Timing error is calculated only for successfully matched peaks
+* Only a selected subset of the MIT-BIH database was evaluated
+* The 100 ms matching tolerance is a project evaluation choice
+* The algorithm detects beats but does not classify arrhythmias
+* The results do not constitute clinical validation
 
 ## Future Improvements
 
-* Adaptive QRS detection thresholds.
-* Pan-Tompkins algorithm implementation and comparison.
-* Evaluation across additional ECG recordings and databases.
-* Real-time ECG processing.
-* Heart rate variability analysis.
+* Adaptive QRS detection thresholds
+* Pan-Tompkins algorithm implementation and comparison
+* Evaluation across additional ECG recordings and databases
+* Real-time ECG processing
+* Heart rate variability analysis
 
 ## Tools and Technologies
 
