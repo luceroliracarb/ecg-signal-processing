@@ -11,7 +11,7 @@ This project explores the application of digital signal processing techniques to
 - Evaluate the performance of the implemented algorithm
 
 ## Dataset
-MIT-BIH Arrhythmia Database — PhysioNet
+MIT-BIH Arrhythmia Database - PhysioNet
 https://physionet.org/content/mitdb/1.0.0/
 
 ## Tools and Libraries
