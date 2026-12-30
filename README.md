@@ -1,6 +1,6 @@
 # ECG Signal Processing with Python
 ## Overview
-This project explores the application of digital signal processing techniques to electrocardiogram (ECG) signals using Python.
+This project explores the application of digital signal processing techniques to electrocardiogram (ECG) signals using Python
 
 ## Objectives
 - Visualize and analyze ECG signals
