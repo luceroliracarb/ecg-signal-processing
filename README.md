@@ -50,7 +50,7 @@ This project uses the [MIT-BIH Arrhythmia Database](https://physionet.org/conten
 
 |Parameter|Value|
 |-|-|
-|Method|SciPy find\_peaks|
+|Method|SciPy find_peaks|
 |Minimum peak distance|250 ms|
 |Minimum prominence|0.5 mV|
 |Matching tolerance|±100 ms|
@@ -61,7 +61,7 @@ The same detection parameters were maintained across the evaluated recordings. T
 
 ### Signal Visualization and Frequency Analysis
 
-!\[Original ECG](results/01\_original\_ecg.png)
+![Original ECG](results/01_original_ecg.png)
 
 Additional plots: [ECG zoom](results/02_ecg_zoom.png) and [frequency spectrum](results/03_frequency_spectrum.png).
 
@@ -69,7 +69,7 @@ Additional plots: [ECG zoom](results/02_ecg_zoom.png) and [frequency spectrum](r
 
 The initial analysis was performed using a 10-second segment of record 100
 
-!\[ECG Filtering](results/04\_ecg\_filtering.png)
+![ECG Filtering](results/04_ecg_filtering.png)
 
 |Metric|Result|
 |-|-:|
@@ -84,7 +84,7 @@ See the [filter evaluation plot](results/05_filter_evaluation.png) and [QRS eval
 
 ### R-Peak Detection and Heart Rate
 
-!\[R-Peak Detection](results/06\_r\_peak\_detection.png)
+![R-Peak Detection](results/06_r_peak_detection.png)
 
 |Metric|Result|
 |-|-:|
@@ -94,11 +94,11 @@ See the [filter evaluation plot](results/05_filter_evaluation.png) and [QRS eval
 
 Heart rate was estimated as 60 divided by the mean RR interval in seconds.
 
-!\[RR and Heart Rate Analysis](results/07\_rr\_heart\_rate.png)
+![RR and Heart Rate Analysis](results/07_rr_heart_rate.png)
 
 ### Reference Annotation Comparison
 
-!\[Reference Annotation Comparison](results/08\_r\_peak\_validation.png)
+![Reference Annotation Comparison](results/08_r_peak_validation.png)
 
 The initial ECG segment includes a reference annotation labeled A (premature atrial beat) at approximately 5.678 s. The algorithm detected this beat; its classification was obtained from the database and was not predicted by the algorithm
 
@@ -120,9 +120,9 @@ The aggregate test-set results exclude record 100, which was used during algorit
 |F1-score|90.79%|
 |Mean absolute timing error|3.50 ms|
 
-!\[Multi-Record Performance](results/09\_multi\_record\_performance.png)
+![Multi-Record Performance](results/09_multi_record_performance.png)
 
-!\[Timing Error](results/10\_timing\_error.png)
+![Timing Error](results/10_timing_error.png)
 
 Detailed results: [per-record metrics](results/multi_record_metrics.csv) and [test-set summary](results/test_set_summary.csv).
 
@@ -181,13 +181,13 @@ python -m pip install -r requirements.txt
 Run the scripts sequentially from the repository root, or open and run each script in Spyder:
 
 ```bash
-python src/01\_ecg\_visualization.py
-python src/02\_ecg\_frequency\_analysis.py
-python src/03\_ecg\_filtering.py
-python src/04\_filter\_evaluation.py
-python src/05\_r\_peak\_detection.py
-python src/06\_r\_peak\_validation.py
-python src/07\_multi\_record\_evaluation.py
+python src/01_ecg_visualization.py
+python src/02_ecg_frequency_analysis.py
+python src/03_ecg_filtering.py
+python src/04_filter_evaluation.py
+python src/05_r_peak_detection.py
+python src/06_r_peak_validation.py
+python src/07_multi_record_evaluation.py
 ```
 
 An internet connection is required to access the PhysioNet dataset. The scripts save figures and CSV results in the `results/` directory.
